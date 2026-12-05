@@ -25,7 +25,7 @@ const schema = z.object({
     .trim()
     .min(4, 'ID number is too short')
     .max(30, 'ID number is too long')
-    .regex(/^[A-Za-z0-9 \-]+$/, 'Letters, digits, spaces, and dashes only'),
+    .regex(/^[A-Za-z0-9 -]+$/, 'Letters, digits, spaces, and dashes only'),
   monthlyRentRupees: z
     .number({ invalid_type_error: 'Enter a number' })
     .min(1, 'Rent must be at least ₹1'),

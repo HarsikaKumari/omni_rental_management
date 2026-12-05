@@ -3,7 +3,7 @@ import { env } from './env';
 
 // Reuse the same client across hot reloads (tsx watch, ts-node-dev, etc.)
 declare global {
-  // eslint-disable-next-line no-var
+   
   var __prisma: PrismaClient | undefined;
 }
 

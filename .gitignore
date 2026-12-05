@@ -3,6 +3,9 @@ node_modules/
 .pnp
 .pnp.js
 
+# VS Code workspace state 
+.vscode/
+
 # env files
 .env
 .env.local

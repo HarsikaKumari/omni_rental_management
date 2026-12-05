@@ -173,7 +173,7 @@ export const createTenant = asyncHandler(async (req: Request, res: Response) => 
         try {
             photo = await uploadTenantPhoto(file.buffer, landlordId, file.mimetype);
         } catch (err) {
-            // eslint-disable-next-line no-console
+             
             console.warn('[tenant] photo upload failed:', err instanceof Error ? err.message : err);
         }
     }

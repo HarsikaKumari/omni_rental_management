@@ -6,7 +6,7 @@ const idNumberSchema = z
     .trim()
     .min(4, 'ID number is too short')
     .max(30, 'ID number is too long')
-    .regex(/^[A-Za-z0-9 \-]+$/, 'ID number can contain letters, digits, spaces, and dashes');
+    .regex(/^[A-Za-z0-9 -]+$/, 'ID number can contain letters, digits, spaces, and dashes');
 
 const whatsappSchema = z
     .string()

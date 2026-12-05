@@ -46,7 +46,6 @@ export function ShiftRoomModal({
     register,
     handleSubmit,
     reset,
-    watch,
     formState: { errors, isSubmitting },
     setError,
   } = useForm<FormValues>({
