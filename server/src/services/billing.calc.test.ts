@@ -10,8 +10,7 @@ import {
 describe('computeUnits', () => {
     it('normal advancement', () => {
         // from 100 to 200 is a plain 100 units, no wrap.
-        // expect(computeUnits(100, 200, 99999)).toBe(100);
-        expect(computeUnits(100, 200, 99999)).toBe(999);
+        expect(computeUnits(100, 200, 99999)).toBe(100);
     });
 
     it('zero change', () => {
