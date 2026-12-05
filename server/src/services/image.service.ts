@@ -46,7 +46,7 @@ export async function deletePhoto(publicId: string): Promise<void> {
     try {
         await cloudinary.uploader.destroy(publicId, { type: 'authenticated', resource_type: 'image' });
     } catch (err) {
-        // eslint-disable-next-line no-console
+         
         console.warn('[cloudinary] delete failed:', err instanceof Error ? err.message : err);
     }
 }

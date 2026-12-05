@@ -16,7 +16,7 @@ async function main(): Promise<void> {
   const phone = env.ADMIN_PHONE?.trim() || '+910000000000';
 
   if (!email || !password) {
-    // eslint-disable-next-line no-console
+     
     console.error('❌ ADMIN_EMAIL and ADMIN_PASSWORD must be set in server/.env');
     process.exit(1);
   }
@@ -47,7 +47,7 @@ async function main(): Promise<void> {
 
 main()
   .catch((err) => {
-    // eslint-disable-next-line no-console
+     
     console.error('❌ Failed to seed admin:', err);
     process.exit(1);
   })

@@ -21,7 +21,7 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     }
 
     // Log the message only — never log request bodies (may contain ID numbers, passwords).
-    // eslint-disable-next-line no-console
+     
     console.error('[unhandled]', err instanceof Error ? err.message : err);
 
     res.status(500).json({
