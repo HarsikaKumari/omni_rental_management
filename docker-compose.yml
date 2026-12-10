@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: rentroom
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    environment:
+      - NODE_ENV=development
+      - PORT=4000
+      - DATABASE_URL=postgresql://postgres:password@db:5432/rentroom?schema=public
+      - DIRECT_URL=postgresql://postgres:password@db:5432/rentroom?schema=public
+      - JWT_SECRET=local_testing_secret_at_least_32_characters_long!
+      - CLIENT_ORIGIN=http://localhost:5173
+      - ADMIN_EMAIL=admin@example.com
+      - ADMIN_PASSWORD=Admin1234!
+      - ADMIN_NAME=Local Admin
+      - ADMIN_PHONE=+919999999999
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "npx prisma migrate deploy && node dist/scripts/seedAdmin.js && node dist/server.js"
+    ports:
+      - "4000:4000"
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - server
+
+volumes:
+  pgdata:
